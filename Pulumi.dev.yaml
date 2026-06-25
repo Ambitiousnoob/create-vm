@@ -1,0 +1,3 @@
+config:
+  aws:region: ap-southeast-1
+  create-vm:sshPublicKey: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEI+hjTNYIqiQxpE/uZ9r4VaUZy51Lf1T2cALUvXhN6T
