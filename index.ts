@@ -96,24 +96,16 @@ const keyPair = new aws.ec2.KeyPair("vm-keypair", {
 });
 
 // ---------------------------------------------------------------------------
-// Ubuntu 24.04 LTS AMI (latest, published by Canonical)
+// Ubuntu 24.04 LTS AMI – Canonical, ap-southeast-1, 2026-06-10
+// ami-03acbba64aef9bf5c (Noble Numbat, HVM, gp3, amd64)
 // ---------------------------------------------------------------------------
-const ubuntuAmi = aws.ec2.getAmiOutput({
-    mostRecent: true,
-    owners: ["099720109477"], // Canonical
-    filters: [
-        { name: "name", values: ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"] },
-        { name: "architecture", values: ["x86_64"] },
-        { name: "virtualization-type", values: ["hvm"] },
-        { name: "state", values: ["available"] },
-    ],
-});
+const UBUNTU_24_04_AMI = "ami-03acbba64aef9bf5c";
 
 // ---------------------------------------------------------------------------
 // EC2 Instance – m5.xlarge (4 vCPU / 16 GB RAM) + 200 GB gp3 root volume
 // ---------------------------------------------------------------------------
 const instance = new aws.ec2.Instance("vm", {
-    ami: ubuntuAmi.id,
+    ami: UBUNTU_24_04_AMI,
     instanceType: instanceType,
     subnetId: publicSubnet.id,
     vpcSecurityGroupIds: [sg.id],
@@ -164,5 +156,5 @@ const eip = new aws.ec2.Eip("vm-eip", {
 export const instanceId = instance.id;
 export const publicIp = eip.publicIp;
 export const privateIp = instance.privateIp;
-export const amiId = ubuntuAmi.id;
+export const amiId = UBUNTU_24_04_AMI;
 export const sshCommand = pulumi.interpolate`ssh -i <your-private-key> ubuntu@${eip.publicIp}`;
